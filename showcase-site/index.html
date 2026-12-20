@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code Beast AI — Autonomous Repository Intelligence & Multi-Agent Audits</title>
+  <meta name="description" content="Enterprise-grade software evaluation platform powered by Tree-Sitter AST structural parsing, 6 specialized LangGraph agents, dual-pass ConsJudge consensus, and verified academic certification.">
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Ambient Visual Canvases -->
+  <canvas id="ambientCanvas"></canvas>
+  <div class="ambient-grid"></div>
+
+  <div class="content-wrapper">
+    <!-- Top Notice Bar -->
+    <div class="top-notice-bar">
+      <span class="notice-pill">RESEARCH READY</span>
+      <span>Engineered for Academic Defense, Hackathon Judging & Technical Hiring</span>
+      <span style="opacity: 0.3;">/</span>
+      <a href="#cockpit" class="notice-link">
+        Explore Live Cockpit
+        <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <nav class="navbar">
+      <div class="container nav-container">
+        <a href="#" class="nav-brand">
+          <div class="brand-badge">
+            <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <div>
+            <div class="brand-title">CODE BEAST AI</div>
+          </div>
+          <span class="brand-version">v2.4 PROD</span>
+        </a>
+
+        <ul class="nav-menu">
+          <li><a href="#cockpit" class="nav-link">Live Cockpit</a></li>
+          <li><a href="#agents" class="nav-link">6-Agent Core</a></li>
+          <li><a href="#architecture" class="nav-link">Architecture</a></li>
+          <li><a href="#consjudge" class="nav-link">ConsJudge™</a></li>
+          <li><a href="#batch" class="nav-link">Batch Pipeline</a></li>
+          <li><a href="#comparison" class="nav-link">Benchmarks</a></li>
+          <li><a href="#credentials" class="nav-link">Certification</a></li>
+          <li><a href="#faq" class="nav-link">FAQ</a></li>
+        </ul>
+
+        <div class="nav-cta-group">
+          <button class="nav-search-btn" id="openCommandBtn" title="Quick navigation (Ctrl + K)">
+            <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span class="search-placeholder">Quick Jump</span>
+            <kbd class="kbd-shortcut">Ctrl K</kbd>
+          </button>
+          <button class="btn btn-secondary" id="openConfigBtn" title="Set target application URL">
+            <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            Target URL
+          </button>
+          <a href="https://code-beast-99if6grx2-ibanmondals-projects.vercel.app/" target="_blank" class="btn btn-primary launch-app-link">
+            Launch Platform
+            <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+      <div class="container">
+        <div class="hero-pill">
+          <span class="hero-pill-badge">MULTI-AGENT</span>
+          <span>Autonomous Software Intelligence & AST Verification</span>
+          <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+        </div>
+
+        <h1 class="hero-headline">
+          Autonomous Multi-Agent <br>
+          <span class="text-gradient-cyan">Code Auditing at Enterprise Scale</span>
+        </h1>
+
+        <p class="hero-subhead">
+          Eliminate superficial linters and subjective grading. Code Beast AI unifies C-speed Tree-Sitter AST structural parsing, 6 specialized LangGraph agent nodes, and dual-pass statistical consensus into an authoritative repository evaluation engine.
+        </p>
+
+        <div class="hero-actions">
+          <a href="https://code-beast-99if6grx2-ibanmondals-projects.vercel.app/" target="_blank" class="btn btn-primary btn-lg launch-app-link">
+            Launch Platform
+            <svg class="icon-svg" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+          <a href="#cockpit" class="btn btn-secondary btn-lg">
+            <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Simulate Live Audit
+          </a>
+          <a href="https://github.com/ibanmondal/CODE-BEAST-AI" target="_blank" class="btn btn-secondary btn-lg">
+            <svg class="icon-svg" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            GitHub
+          </a>
+        </div>
+
+        <div class="hero-metrics-ribbon">
+          <div class="metric-cell">
+            <div class="metric-number">337+</div>
+            <div class="metric-label">Repositories Audited</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-number text-gradient-indigo">6</div>
+            <div class="metric-label">Autonomous Agents</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-number text-gradient-cyan">&le; 1.4</div>
+            <div class="metric-label">ConsJudge Variance (Pts)</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-number" style="color: var(--accent-emerald);">65 MB</div>
+            <div class="metric-label">RAM Footprint ($0 Cloud)</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Studio / Cockpit Interactive Simulator -->
+    <section class="simulator-section" id="cockpit">
+      <div class="container">
+        <div class="cockpit-frame">
+          <div class="cockpit-topbar">
+            <div class="cockpit-dots">
+              <span class="dot-btn dot-red"></span>
+              <span class="dot-btn dot-yellow"></span>
+              <span class="dot-btn dot-green"></span>
+            </div>
+            <div class="cockpit-tabs-group">
+              <button class="cockpit-tab-btn active" data-tab="telemetry">
+                <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                <span>Live Telemetry</span>
+              </button>
+              <button class="cockpit-tab-btn" data-tab="ast">
+                <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><polygon points="6 2 18 2 22 8 12 22 2 8 6 2"/></svg>
+                <span>Tree-Sitter AST</span>
+              </button>
+              <button class="cockpit-tab-btn" data-tab="diff">
+                <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span>AutoReview Diff</span>
+              </button>
+            </div>
+            <div class="cockpit-status-indicator">
+              <span class="live-pulse-dot"></span>
+              <span style="font-size: 11px; font-family: var(--font-mono); color: var(--accent-emerald); font-weight: 700;">
+                AST WORKER READY
+              </span>
+            </div>
+          </div>
+
+          <!-- Simulation Live Progress Bar -->
+          <div class="cockpit-progress-track">
+            <div class="cockpit-progress-fill" id="cockpitProgressFill"></div>
+          </div>
+
+          <div class="cockpit-grid">
+            <!-- Left: Terminal & Presets -->
+            <div class="cockpit-left">
+              <div class="input-control-box">
+                <input type="text" id="cockpitInput" class="cockpit-input" value="https://github.com/pallets/flask" placeholder="Enter any public GitHub repository URL...">
+                <button class="btn btn-cyan btn-sm" id="cockpitRunBtn">Run Simulation</button>
+              </div>
+
+              <div class="preset-chip-row">
+                <span style="font-size: 11.5px; color: var(--text-muted); font-weight: 500;">Presets:</span>
+                <button class="chip-btn active" data-preset="flask">pallets/flask</button>
+                <button class="chip-btn" data-preset="express">expressjs/express</button>
+                <button class="chip-btn" data-preset="hackathon">student-ai-mvp</button>
+                <button class="chip-btn" data-preset="fastapi">tiangolo/fastapi</button>
+              </div>
+
+              <!-- Terminal Toolbar -->
+              <div class="terminal-action-bar">
+                <div class="term-badge" id="termActiveViewLabel">STREAM: telemetry_ws_v2</div>
+                <div style="display: flex; gap: 8px;">
+                  <button class="term-btn" id="copyLogsBtn" title="Copy output to clipboard">
+                    <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <span>Copy</span>
+                  </button>
+                  <button class="term-btn" id="clearLogsBtn" title="Clear console">
+                    <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                    <span>Clear</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- View 1: Telemetry Stream -->
+              <div class="terminal-viewport active" id="cockpitTerminal">
+                <!-- Terminal stream -->
+              </div>
+
+              <!-- View 2: AST Syntax Tree View -->
+              <div class="terminal-viewport" id="cockpitAstView" style="display: none;">
+                <!-- AST View populated by app.js -->
+              </div>
+
+              <!-- View 3: AutoReview Git Diff View -->
+              <div class="terminal-viewport" id="cockpitDiffView" style="display: none;">
+                <!-- Diff View populated by app.js -->
+              </div>
+            </div>
+
+            <!-- Right: Radar & Score Output -->
+            <div class="cockpit-right">
+              <div class="radar-wrapper-box">
+                <canvas id="cockpitRadarCanvas" width="280" height="280"></canvas>
+              </div>
+
+              <!-- Live 6-Dimension Score Chips -->
+              <div class="radar-chips-strip">
+                <div class="radar-chip">
+                  <span class="chip-label">SEC</span>
+                  <span class="chip-val" id="chipSec">96</span>
+                </div>
+                <div class="radar-chip">
+                  <span class="chip-label">ARCH</span>
+                  <span class="chip-val" id="chipArch">94</span>
+                </div>
+                <div class="radar-chip">
+                  <span class="chip-label">PERF</span>
+                  <span class="chip-val" id="chipPerf">92</span>
+                </div>
+                <div class="radar-chip">
+                  <span class="chip-label">ORIG</span>
+                  <span class="chip-val" id="chipOrig">95</span>
+                </div>
+                <div class="radar-chip">
+                  <span class="chip-label">QA</span>
+                  <span class="chip-val" id="chipQa">88</span>
+                </div>
+                <div class="radar-chip">
+                  <span class="chip-label">DB</span>
+                  <span class="chip-val" id="chipDb">90</span>
+                </div>
+              </div>
+
+              <div class="scorecard-footer">
+                <div class="score-cell">
+                  <span class="score-val" id="cockpitScoreVal">93</span>
+                  <span style="font-family: var(--font-mono); font-size: 13px; color: var(--text-muted);">/ 100</span>
+                </div>
+                <div class="score-badge" id="cockpitTierBadge">Grand Champion Tier</div>
+                <div style="display: flex; gap: 8px; width: 100%; margin-top: 4px;">
+                  <a href="https://code-beast-99if6grx2-ibanmondals-projects.vercel.app/judges" target="_blank" class="btn btn-secondary btn-sm launch-app-link" style="flex: 1;">
+                    Inspect Trophy
+                    <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </a>
+                  <button class="btn btn-secondary btn-sm" id="exportAuditJsonBtn" title="Copy full audit JSON payload">
+                    <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span>JSON</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Agent Multi-Agent Core -->
+    <section class="section" id="agents">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">LangGraph Autonomous Graph</span>
+          <h2 class="section-title">The 6 Specialized Multi-Agent Core</h2>
+          <p class="section-desc">
+            Rather than relying on generic prompt calls, Code Beast AI orchestrates a synchronized LangGraph multi-agent loop where each agent operates as an expert in a dedicated computer science discipline.
+          </p>
+        </div>
+
+        <div class="agents-grid">
+          <!-- Agent 1 -->
+          <div class="agent-box">
+            <div class="agent-top">
+              <div class="agent-icon-badge">
+                <svg class="icon-svg icon-lg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <span class="agent-metric-chip">ACM FSE 2025</span>
+            </div>
+            <h3 class="agent-name">AutoReview Security</h3>
+            <p class="agent-summary">
+              Implements the three-stage <strong>Detect → Locate → Repair</strong> paradigm. Classifies CWE taxonomy (CWE-89 SQLi, CWE-798 Secrets, CWE-78 Injection) and synthesizes ready-to-merge <strong>unified git diff patches</strong>.
+            </p>
+            <div class="agent-tags">
+              <span class="agent-tag">AST Coordinates</span>
+              <span class="agent-tag">Git Diff Repair</span>
+              <span class="agent-tag">OWASP Top 10</span>
+            </div>
+            <button class="agent-inspect-btn" data-agent="security">
+              Inspect Node Spec
+              <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+
+          <!-- Agent 2 -->
+          <div class="agent-box">
+            <div class="agent-top">
+              <div class="agent-icon-badge">
+                <svg class="icon-svg icon-lg" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              </div>
+              <span class="agent-metric-chip">SOLID Metrics</span>
+            </div>
+            <h3 class="agent-name">Architecture & Modularity</h3>
+            <p class="agent-summary">
+              Audits package coupling, cyclomatic complexity, circular dependencies, and inversion of control. Distinguishes clean clean-architecture microservices from entangled monolithic antipatterns.
+            </p>
+            <div class="agent-tags">
+              <span class="agent-tag">Coupling & Cohesion</span>
+              <span class="agent-tag">SOLID Compliance</span>
+              <span class="agent-tag">Package Hierarchy</span>
+            </div>
+            <button class="agent-inspect-btn" data-agent="architecture">
+              Inspect Node Spec
+              <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+
+          <!-- Agent 3 -->
+          <div class="agent-box">
+            <div class="agent-top">
+              <div class="agent-icon-badge">
+                <svg class="icon-svg icon-lg" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </div>
+              <span class="agent-metric-chip">Big-O Bounds</span>
+            </div>
+            <h3 class="agent-name">Algorithmic Performance</h3>
+            <p class="agent-summary">
+              Computes asymptotic runtime and space complexity ($O(N \log N)$ vs $O(N^2)$). Scans for event loop blocking calls, unindexed collection scans, and inefficient synchronous I/O operations.
+            </p>
+            <div class="agent-tags">
+              <span class="agent-tag">Asymptotic Bounds</span>
+              <span class="agent-tag">Async Event Loop</span>
+              <span class="agent-tag">Caching Layers</span>
+            </div>
+            <button class="agent-inspect-btn" data-agent="performance">
+              Inspect Node Spec
+              <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+
+          <!-- Agent 4 -->
+          <div class="agent-box">
+            <div class="agent-top">
+              <div class="agent-icon-badge">
+                <svg class="icon-svg icon-lg" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              </div>
+              <span class="agent-metric-chip">Regression Gate</span>
+            </div>
+            <h3 class="agent-name">QA & Testing Resilience</h3>
+            <p class="agent-summary">
+              Evaluates test-to-code ratios, assertion density, mock boundaries, and pytest/jest test coverage. Penalizes untested pull requests and repositories with brittle happy-path mocks.
+            </p>
+            <div class="agent-tags">
+              <span class="agent-tag">Assertion Density</span>
+              <span class="agent-tag">Pytest / Jest</span>
+              <span class="agent-tag">Edge Case Safety</span>
+            </div>
+            <button class="agent-inspect-btn" data-agent="qa">
+              Inspect Node Spec
+              <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+
+          <!-- Agent 5 -->
+          <div class="agent-box">
+            <div class="agent-top">
+              <div class="agent-icon-badge">
+                <svg class="icon-svg icon-lg" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              </div>
+              <span class="agent-metric-chip">Schema Audit</span>
+            </div>
+            <h3 class="agent-name">Database & Persistence</h3>
+            <p class="agent-summary">
+              Inspects relational normalization (3NF), missing foreign key indexes, N+1 ORM query anti-patterns, migration health (Alembic/Prisma), and connection pooling safety.
+            </p>
+            <div class="agent-tags">
+              <span class="agent-tag">Relational 3NF</span>
+              <span class="agent-tag">N+1 Detection</span>
+              <span class="agent-tag">Index Boundaries</span>
+            </div>
+            <button class="agent-inspect-btn" data-agent="database">
+              Inspect Node Spec
+              <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+
+          <!-- Agent 6 -->
+          <div class="agent-box">
+            <div class="agent-top">
+              <div class="agent-icon-badge">
+                <svg class="icon-svg icon-lg" viewBox="0 0 24 24"><polygon points="6 2 18 2 22 8 12 22 2 8 6 2"/></svg>
+              </div>
+              <span class="agent-metric-chip">&lt;5MB RAM</span>
+            </div>
+            <h3 class="agent-name">AST Originality Engine</h3>
+            <p class="agent-summary">
+              Uses C-speed Tree-Sitter language grammar parsers to extract AST function representations and computes token set Jaccard hashes against template repositories to calculate a true <strong>0–100 Originality Score</strong>.
+            </p>
+            <div class="agent-tags">
+              <span class="agent-tag">Tree-Sitter C-Speed</span>
+              <span class="agent-tag">Zero Neural Bloat</span>
+              <span class="agent-tag">Clone Vectorization</span>
+            </div>
+            <button class="agent-inspect-btn" data-agent="originality">
+              Inspect Node Spec
+              <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- System Architecture Blueprint Section -->
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">End-to-End Technical Blueprint</span>
+          <h2 class="section-title">Modular Distributed Architecture</h2>
+          <p class="section-desc">
+            Engineered to bridge zero-cost cloud limits with enterprise multi-agent cognitive rigor. Audited across 337+ production repositories.
+          </p>
+        </div>
+
+        <div class="architecture-grid">
+          <!-- Tier 1 -->
+          <div class="arch-tier-card">
+            <div class="arch-tier-header">
+              <span class="arch-tier-tag">TIER 1 &bull; PRESENTATION</span>
+              <span class="arch-tier-status">Vercel Global CDN</span>
+            </div>
+            <h3 class="arch-tier-title">Edge Next.js 16 Workspace</h3>
+            <p class="arch-tier-desc">
+              Built on Next.js Turbopack with App Router, Radix accessible primitives, and live WebSocket telemetry subscribers streaming real-time AST events.
+            </p>
+            <div class="arch-tech-stack">
+              <span class="tech-pill">Next.js 16</span>
+              <span class="tech-pill">React 19</span>
+              <span class="tech-pill">Turbopack</span>
+              <span class="tech-pill">WebSockets</span>
+            </div>
+          </div>
+
+          <!-- Tier 2 -->
+          <div class="arch-tier-card">
+            <div class="arch-tier-header">
+              <span class="arch-tier-tag">TIER 2 &bull; ORCHESTRATION</span>
+              <span class="arch-tier-status">FastAPI Python 3.11</span>
+            </div>
+            <h3 class="arch-tier-title">Sliding Window Async Pipeline</h3>
+            <p class="arch-tier-desc">
+              Queue engine chunking batches into 5-repo micro-windows. Enforces shallow git clones, strict 45-second execution budgets, and flat 65MB RAM.
+            </p>
+            <div class="arch-tech-stack">
+              <span class="tech-pill">FastAPI</span>
+              <span class="tech-pill">AsyncIO</span>
+              <span class="tech-pill">Sliding Queue</span>
+              <span class="tech-pill">Zero Cloud Cost</span>
+            </div>
+          </div>
+
+          <!-- Tier 3 -->
+          <div class="arch-tier-card">
+            <div class="arch-tier-header">
+              <span class="arch-tier-tag">TIER 3 &bull; INTELLIGENCE</span>
+              <span class="arch-tier-status">LangGraph + Tree-Sitter</span>
+            </div>
+            <h3 class="arch-tier-title">6-Node Cognitive Graph</h3>
+            <p class="arch-tier-desc">
+              Native C-binding Tree-Sitter structural grammar decomposition piped into 6 specialized LangGraph agents running parallel AST code audits.
+            </p>
+            <div class="arch-tech-stack">
+              <span class="tech-pill">Tree-Sitter C</span>
+              <span class="tech-pill">LangGraph</span>
+              <span class="tech-pill">OWASP Top 10</span>
+              <span class="tech-pill">Jaccard AST</span>
+            </div>
+          </div>
+
+          <!-- Tier 4 -->
+          <div class="arch-tier-card">
+            <div class="arch-tier-header">
+              <span class="arch-tier-tag">TIER 4 &bull; CONSENSUS & TRUST</span>
+              <span class="arch-tier-status">ConsJudge + ReportLab</span>
+            </div>
+            <h3 class="arch-tier-title">ConsJudge™ & 300 DPI Seals</h3>
+            <p class="arch-tier-desc">
+              Dual-pass cross-model variance arbitration (&le;1.4 pts). Generates cryptographic SHA-256 sealed A4 landscape academic defense certificates.
+            </p>
+            <div class="arch-tech-stack">
+              <span class="tech-pill">Groq 70B</span>
+              <span class="tech-pill">Claude/GPT-4o</span>
+              <span class="tech-pill">SHA-256 HMAC</span>
+              <span class="tech-pill">300 DPI PDF</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="arch-blueprint-banner">
+          <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+            <div class="brand-badge" style="width: 40px; height: 40px;">
+              <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </div>
+            <div>
+              <div style="font-weight: 700; font-size: 15px; color: #FFFFFF;">Looking for the Complete Technical System Specification?</div>
+              <div style="font-size: 13px; color: var(--text-secondary);">Read our exhaustive architectural blueprint with sequence diagrams and schema definitions.</div>
+            </div>
+          </div>
+          <a href="https://github.com/ibanmondal/CODE-BEAST-AI/blob/main/archi.md" target="_blank" class="btn btn-secondary btn-sm">
+            <span>Read archi.md</span>
+            <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ConsJudge™ Dual-Pass Consensus -->
+    <section class="section" id="consjudge">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Statistical Agreement Framework</span>
+          <h2 class="section-title">ConsJudge™: Dual-Pass Consensus</h2>
+          <p class="section-desc">
+            Single LLM evaluators suffer from prompt sensitivity and grading drift. ConsJudge deploys dual concurrent supervisor passes across distinct foundation models to certify statistical confidence.
+          </p>
+        </div>
+
+        <div class="consjudge-panel">
+          <div class="consjudge-grid">
+            <div class="judge-card" id="judgeCardA">
+              <div class="judge-title">Judge Pass A</div>
+              <div class="judge-model">Groq LLaMA 3.3 70B Versatile</div>
+              <div class="judge-score-box" id="judgeScoreA">92.0</div>
+              <div style="font-size: 11px; color: var(--text-muted); margin-top: 6px;">Inference Latency: 1.12s</div>
+            </div>
+
+            <div class="consjudge-center-hub">
+              <div style="font-size: 11px; font-family: var(--font-mono); color: var(--text-muted);">VARIANCE MARGIN</div>
+              <div style="font-size: 22px; font-weight: 800; font-family: var(--font-mono);" id="judgeVarianceVal">&plusmn;1.0 pt</div>
+              <div class="variance-badge" id="judgeConfidenceBadge">HIGH CONFIDENCE</div>
+            </div>
+
+            <div class="judge-card" id="judgeCardB">
+              <div class="judge-title">Judge Pass B</div>
+              <div class="judge-model">NaraRouter Claude / GPT-4o</div>
+              <div class="judge-score-box" id="judgeScoreB">91.0</div>
+              <div style="font-size: 11px; color: var(--text-muted); margin-top: 6px;">Inference Latency: 2.18s</div>
+            </div>
+          </div>
+
+          <!-- Interactive Variance Simulator Dial -->
+          <div class="variance-interactive-bar">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+              <span style="font-size: 12.5px; font-weight: 600; color: var(--text-primary);">
+                Interactive ConsJudge™ Variance Simulator:
+              </span>
+              <div class="variance-presets">
+                <button class="v-preset-btn active" data-var="0.8">Flask (±0.8)</button>
+                <button class="v-preset-btn" data-var="1.4">Express (±1.4)</button>
+                <button class="v-preset-btn" data-var="3.2">Contested (±3.2)</button>
+              </div>
+            </div>
+            <div class="slider-track-wrap">
+              <input type="range" id="varianceSlider" min="0.2" max="4.0" step="0.1" value="1.0" class="styled-slider">
+              <div class="slider-ticks">
+                <span style="color: var(--accent-emerald);">&le;1.4pt Verified</span>
+                <span style="color: var(--accent-amber);">1.5 - 2.5pt Caution</span>
+                <span style="color: var(--accent-rose);">&gt;2.5pt Re-Audit</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-at-a-Time Batch Sliding Window Pipeline -->
+    <section class="section" id="batch">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Cohort Scalability</span>
+          <h2 class="section-title">5-at-a-Time Sliding Window Batch Pipeline</h2>
+          <p class="section-desc">
+            Evaluating 50 or 500 student projects simultaneously? Code Beast AI slices large batches into sequential windows of 5 repositories. This eliminates memory spikes and ensures 100% crash-free execution.
+          </p>
+        </div>
+
+        <div class="batch-pipeline-container">
+          <div class="batch-top-controls">
+            <div>
+              <h4 style="font-size: 16px; color: #FFFFFF;" id="batchWindowTitle">Window 1 of 4: Active Processing Window</h4>
+              <p style="font-size: 13px; color: var(--text-secondary);">Sequential 1-by-1 evaluation in memory-safe sandbox</p>
+            </div>
+            <div class="batch-metrics-group">
+              <div class="memory-gauge-box">
+                <div class="mem-label-row">
+                  <span>RAM FOOTPRINT</span>
+                  <span id="batchMemText">64.2 MB / 512 MB (12.5%)</span>
+                </div>
+                <div class="mem-track">
+                  <div class="mem-fill" id="batchMemFill" style="width: 12.5%;"></div>
+                </div>
+              </div>
+              <button class="btn btn-cyan btn-sm" id="batchAdvanceBtn">
+                <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <span>Advance Slot</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="pipeline-slot-row">
+            <div class="slot-card completed">
+              <span class="slot-header">SLOT 01</span>
+              <span class="slot-name">pallets/flask</span>
+              <span class="slot-tag" style="color: var(--accent-emerald);">COMPLETED (93/100)</span>
+            </div>
+            <div class="slot-card completed">
+              <span class="slot-header">SLOT 02</span>
+              <span class="slot-name">expressjs/express</span>
+              <span class="slot-tag" style="color: var(--accent-emerald);">COMPLETED (91/100)</span>
+            </div>
+            <div class="slot-card active">
+              <span class="slot-header">SLOT 03</span>
+              <span class="slot-name">fastapi/fastapi</span>
+              <span class="slot-tag" style="color: var(--accent-cyan);">ANALYZING AST...</span>
+            </div>
+            <div class="slot-card">
+              <span class="slot-header">SLOT 04</span>
+              <span class="slot-name">django/django</span>
+              <span class="slot-tag" style="color: var(--text-muted);">QUEUED</span>
+            </div>
+            <div class="slot-card">
+              <span class="slot-header">SLOT 05</span>
+              <span class="slot-name">tiangolo/sqlmodel</span>
+              <span class="slot-tag" style="color: var(--text-muted);">QUEUED</span>
+            </div>
+          </div>
+
+          <div class="honors-grid">
+            <div class="honor-item">
+              <div class="honor-badge-icon">
+                <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+              </div>
+              <div>
+                <div style="font-size: 13px; font-weight: 700;">Grand Champion</div>
+                <div style="font-size: 11px; color: var(--text-muted);">Top Overall Score</div>
+              </div>
+            </div>
+            <div class="honor-item">
+              <div class="honor-badge-icon">
+                <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div>
+                <div style="font-size: 13px; font-weight: 700;">Hardened Fortress</div>
+                <div style="font-size: 11px; color: var(--text-muted);">Zero Vulnerabilities</div>
+              </div>
+            </div>
+            <div class="honor-item">
+              <div class="honor-badge-icon">
+                <svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              </div>
+              <div>
+                <div style="font-size: 13px; font-weight: 700;">Architecture Vanguard</div>
+                <div style="font-size: 11px; color: var(--text-muted);">Cleanest SOLID Design</div>
+              </div>
+            </div>
+            <div class="honor-item">
+              <div class="honor-badge-icon">
+                <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="6 2 18 2 22 8 12 22 2 8 6 2"/></svg>
+              </div>
+              <div>
+                <div style="font-size: 13px; font-weight: 700;">Originality Titan</div>
+                <div style="font-size: 11px; color: var(--text-muted);">Lowest Template Vector</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Industry Benchmarking Comparison Table -->
+    <section class="section" id="comparison">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Competitive Advantage</span>
+          <h2 class="section-title">Code Beast AI vs The Industry</h2>
+          <p class="section-desc">
+            Traditional static analysis tools inspect only superficial syntax formatting. Here is how Code Beast AI provides a comprehensive technological leap:
+          </p>
+        </div>
+
+        <div class="comparison-filter-strip">
+          <button class="comp-filter-btn active" data-filter="all">All 7 Dimensions</button>
+          <button class="comp-filter-btn" data-filter="ast">AST & Security</button>
+          <button class="comp-filter-btn" data-filter="cloud">Cost & Infrastructure</button>
+          <button class="comp-filter-btn" data-filter="trust">Institutional Trust</button>
+        </div>
+
+        <div class="comparison-table-card">
+          <table class="comp-table">
+            <thead>
+              <tr>
+                <th>Capability / Feature</th>
+                <th class="col-highlight" style="color: var(--accent-cyan);">Code Beast AI</th>
+                <th>SonarQube</th>
+                <th>Snyk</th>
+                <th>GitHub Copilot</th>
+                <th>Manual Faculty Grading</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-cat="ast">
+                <td><strong>Tree-Sitter AST Structural Parsing</strong></td>
+                <td class="col-highlight"><span class="val-positive"><svg class="icon-svg icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Full AST Grammar</span></td>
+                <td>Partial Heuristics</td>
+                <td>Dependencies Only</td>
+                <td><span class="val-negative"><svg class="icon-svg icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> None</span></td>
+                <td><span class="val-negative"><svg class="icon-svg icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Subjective</span></td>
+              </tr>
+              <tr data-cat="ast">
+                <td><strong>Autonomous Git Diff Patch Repairs</strong></td>
+                <td class="col-highlight"><span class="val-positive"><svg class="icon-svg icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Unified Git Diff</span></td>
+                <td><span class="val-negative"><svg class="icon-svg icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Generic Advice</span></td>
+                <td>PR Fixes Only</td>
+                <td>Inline Suggestions</td>
+                <td><span class="val-negative"><svg class="icon-svg icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> None</span></td>
+              </tr>
+              <tr data-cat="ast">
+                <td><strong>Dual-Pass Statistical Consensus (ConsJudge)</strong></td>
+                <td class="col-highlight"><span class="val-positive"><svg class="icon-svg icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Certified &le; 2.0 pts</span></td>
+                <td><span class="val-negative"><svg class="icon-svg icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Static Rules</span></td>
+                <td><span class="val-negative"><svg class="icon-svg icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Single Scan</span></td>
+                <td><span class="val-negative"><svg class="icon-svg icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Single Pass Drift</span></td>
+                <td>High Grader Bias</td>
+              </tr>
+              <tr data-cat="ast">
+                <td><strong>Plagiarism & Template Vector Analysis</strong></td>
+                <td class="col-highlight"><span class="val-positive"><svg class="icon-svg icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> AST Token Jaccard</span></td>
+                <td>Duplicate Lines Only</td>
+                <td><span class="val-negative"><svg class="icon-svg icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> None</span></td>
+                <td><span class="val-negative"><svg class="icon-svg icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> None</span></td>
+                <td>Manual Inspection</td>
+              </tr>
+              <tr data-cat="cloud">
+                <td><strong>5-Repo Sliding Window Batch Pipeline</strong></td>
+                <td class="col-highlight"><span class="val-positive"><svg class="icon-svg icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> 500+ Repos Handled</span></td>
+                <td>Enterprise License ($$$)</td>
+                <td>Individual Runs</td>
+                <td><span class="val-negative"><svg class="icon-svg icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> None</span></td>
+                <td>Weeks of Effort</td>
+              </tr>
+              <tr data-cat="trust">
+                <td><strong>Institutional PDF Certification (A4 Landscape)</strong></td>
+                <td class="col-highlight"><span class="val-positive"><svg class="icon-svg icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Principal & Dean Sealed</span></td>
+                <td><span class="val-negative"><svg class="icon-svg icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> CSV Export</span></td>
+                <td><span class="val-negative"><svg class="icon-svg icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Security Notice</span></td>
+                <td><span class="val-negative"><svg class="icon-svg icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> None</span></td>
+                <td>Manual Paper Signatures</td>
+              </tr>
+              <tr data-cat="cloud">
+                <td><strong>Total Cloud Infrastructure Cost</strong></td>
+                <td class="col-highlight"><span class="val-positive"><svg class="icon-svg icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> $0.00 (65MB RAM)</span></td>
+                <td>$150+/month</td>
+                <td>$98+/month</td>
+                <td>$19/user/month</td>
+                <td>Extensive Faculty Hours</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Institutional Credential & Trophy Hall Section -->
+    <section class="section" id="credentials">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Institutional Trust & Credentials</span>
+          <h2 class="section-title">Verified Certificate of Technical Defense</h2>
+          <p class="section-desc">
+            Every repository submitted to the platform is certified with a tamper-evident, 300 DPI A4 Landscape credential officially signed by institutional academic leadership.
+          </p>
+        </div>
+
+        <div class="trust-credential-card">
+          <div class="credential-top">
+            <div class="credential-authority">
+              <h3>HKBK COLLEGE OF ENGINEERING</h3>
+              <p>Department of Artificial Intelligence & Machine Learning • Institution's Innovation Council</p>
+            </div>
+            <div class="sha-hash-badge">
+              HASH: 86FE-9D79-HKBKCE-VERIFIED
+            </div>
+          </div>
+
+          <div class="credential-body">
+            <div style="font-size: 13px; font-family: var(--font-mono); letter-spacing: 2px; color: var(--accent-cyan); text-transform: uppercase;">
+              Certificate of Technical Defense & Participation
+            </div>
+            <div style="font-size: 14px; color: var(--text-secondary); margin-top: 8px;">
+              This document certifies that the repository and its engineering contributors have satisfied the technical evaluation criteria:
+            </div>
+
+            <div class="cert-repo-title">https://github.com/pallets/flask</div>
+
+            <div style="display: flex; justify-content: center; gap: 24px; margin-top: 16px; flex-wrap: wrap;">
+              <span style="font-size: 13px; color: var(--text-primary); font-family: var(--font-mono);">Overall Score: <strong>93 / 100</strong></span>
+              <span style="font-size: 13px; color: var(--accent-emerald); font-family: var(--font-mono);">Originality: <strong>95.2% AST Clean</strong></span>
+              <span style="font-size: 13px; color: var(--accent-cyan); font-family: var(--font-mono);">ConsJudge: <strong>High Confidence</strong></span>
+            </div>
+
+            <!-- Interactive Cryptographic Seal Verifier -->
+            <div class="cert-verifier-box">
+              <div class="verifier-input-row">
+                <span class="verifier-label">SHA-256 HASH VERIFICATION:</span>
+                <input type="text" id="certHashInput" class="verifier-input" value="86FE-9D79-HKBKCE-VERIFIED" readonly>
+                <button class="btn btn-cyan btn-sm" id="verifyHashBtn">
+                  <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  <span>Verify Integrity</span>
+                </button>
+                <button class="btn btn-secondary btn-sm" id="downloadCertBtn">
+                  <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>Simulate 300 DPI PDF</span>
+                </button>
+              </div>
+              <div class="verifier-result-row" id="certVerifyResult" style="display: none;">
+                <span class="live-pulse-dot"></span>
+                <span class="verify-status-text">CRYPTOGRAPHIC INTEGRITY CONFIRMED &bull; DIGITAL SIGNATURE MATCHED &bull; TAMPER STATUS: 100% UNMODIFIED</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="signatory-columns">
+            <div class="signatory-item">
+              <div class="sig-script">Dr. Tabassum Ara</div>
+              <div class="sig-authority-name">Dr. Tabassum Ara</div>
+              <div class="sig-authority-role">Professor & HOD AIML, Dean IIC, HKBKCE</div>
+            </div>
+
+            <div class="signatory-item">
+              <div class="sig-script">Dr. Mohammed Riyaz Ahmed</div>
+              <div class="sig-authority-name">Dr. Mohammed Riyaz Ahmed</div>
+              <div class="sig-authority-role">Principal, HKBKCE • Chief Academic Authority</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Questions & Answers</span>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+          <p class="section-desc">Technical explanations for hackathon judges, academic committees, and engineers.</p>
+        </div>
+
+        <div class="faq-search-wrapper">
+          <svg class="icon-svg icon-sm faq-search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="faqSearchInput" class="faq-search-input" placeholder="Search questions (e.g. Tree-Sitter, RAM, ConsJudge, Batch, Certificates)...">
+        </div>
+
+        <div class="faq-stack">
+          <div class="faq-card open">
+            <div class="faq-question">
+              <span>How does Code Beast evaluate code without executing untrusted scripts?</span>
+              <svg class="icon-svg faq-icon-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="faq-answer">
+              Code Beast AI uses <strong>Tree-Sitter Abstract Syntax Tree (AST) parsing</strong>. It compiles source code into structural grammar trees in C-speed memory without ever executing arbitrary scripts, guaranteeing 100% security sandbox isolation.
+            </div>
+          </div>
+
+          <div class="faq-card">
+            <div class="faq-question">
+              <span>Why is the memory footprint only 65MB RAM?</span>
+              <svg class="icon-svg faq-icon-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="faq-answer">
+              Traditional neural code analyzers load heavy PyTorch and HuggingFace Transformers weights (950MB+), which crash free-tier cloud containers (512MB RAM). We replaced the neural models with a custom C-binding Tree-Sitter AST parser and lightweight token Jaccard hash matching, lowering memory to 65MB.
+            </div>
+          </div>
+
+          <div class="faq-card">
+            <div class="faq-question">
+              <span>How does ConsJudge™ prevent AI hallucination?</span>
+              <svg class="icon-svg faq-icon-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="faq-answer">
+              ConsJudge runs dual concurrent evaluation passes across different high-capacity foundation models (Groq LLaMA 3.3 70B and NaraRouter Claude/GPT-4o). It computes the inter-judge variance margin; if variance is &le; 2.0 points, it issues a verified High Confidence Badge.
+            </div>
+          </div>
+
+          <div class="faq-card">
+            <div class="faq-question">
+              <span>Can I evaluate batches of 50 or 100 repositories?</span>
+              <svg class="icon-svg faq-icon-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="faq-answer">
+              Yes! Via the <code>/upload</code> endpoint or Bulk Analysis tab, you can submit batches of any size. The sliding-window orchestrator slices them into chunks of 5 and processes them sequentially, streaming live status via WebSockets.
+            </div>
+          </div>
+
+          <div class="faq-card">
+            <div class="faq-question">
+              <span>Where are the official certificates stored?</span>
+              <svg class="icon-svg faq-icon-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="faq-answer">
+              All evaluations are saved to the persistent production database. Certificates can be viewed anytime in the <strong>Trophy Hall (<code>/judges</code>)</strong> and exported to crisp 300 DPI A4 Landscape PDFs.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Global Launch Callout Banner -->
+    <section class="section">
+      <div class="container">
+        <div class="launch-callout">
+          <h2 class="callout-title">Ready to Audit Your Repositories?</h2>
+          <p class="callout-desc">
+            Deploy your code against the multi-agent cognitive graph in seconds. Instant AST decomposition, actionable security fixes, and official certification.
+          </p>
+          <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
+            <a href="https://code-beast-99if6grx2-ibanmondals-projects.vercel.app/" target="_blank" class="btn btn-primary btn-lg launch-app-link">
+              Launch Platform Now
+              <svg class="icon-svg" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="https://github.com/ibanmondal/CODE-BEAST-AI" target="_blank" class="btn btn-secondary btn-lg">
+              <svg class="icon-svg" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              View on GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-columns">
+          <div class="footer-col">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
+              <div class="brand-badge" style="width: 30px; height: 30px;">
+                <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </div>
+              <span style="font-weight: 800; font-size: 16px; letter-spacing: -0.02em;">CODE BEAST AI</span>
+            </div>
+            <p style="font-size: 13px; color: var(--text-muted); line-height: 1.6; max-width: 320px;">
+              Enterprise multi-agent software evaluation platform. Engineered for technical recruitment, hackathons, and academic code audits.
+            </p>
+            <div style="margin-top: 14px; font-size: 11px; font-family: var(--font-mono); color: var(--text-muted);">
+              Target App URL: <span id="activeAppUrlText" style="color: var(--accent-cyan);"></span>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h5>Platform</h5>
+            <ul>
+              <li><a href="https://code-beast-99if6grx2-ibanmondals-projects.vercel.app/" target="_blank" class="launch-app-link">Live Analyzer</a></li>
+              <li><a href="https://code-beast-99if6grx2-ibanmondals-projects.vercel.app/leaderboard" target="_blank" class="launch-app-link">Leaderboard</a></li>
+              <li><a href="https://code-beast-99if6grx2-ibanmondals-projects.vercel.app/judges" target="_blank" class="launch-app-link">Trophy Hall</a></li>
+              <li><a href="https://code-beast-99if6grx2-ibanmondals-projects.vercel.app/duel" target="_blank" class="launch-app-link">Repo Duel</a></li>
+              <li><a href="https://code-beast-99if6grx2-ibanmondals-projects.vercel.app/upload" target="_blank" class="launch-app-link">Bulk Batch Upload</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h5>Research</h5>
+            <ul>
+              <li><a href="#agents">6-Agent Architecture</a></li>
+              <li><a href="#consjudge">ConsJudge™ Consensus</a></li>
+              <li><a href="#batch">Batch Orchestration</a></li>
+              <li><a href="#credentials">Institutional Seal</a></li>
+              <li><a href="#comparison">Industry Benchmarks</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h5>Institution</h5>
+            <ul>
+              <li><a href="https://hkbk.edu.in" target="_blank">HKBK College of Engineering</a></li>
+              <li><a href="#">Department of AIML</a></li>
+              <li><a href="#">Institution's Innovation Council</a></li>
+              <li><a href="https://github.com/ibanmondal/CODE-BEAST-AI" target="_blank">GitHub Repository</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom-bar">
+          <div>© 2026 Code Beast AI Platform. All rights reserved.</div>
+          <div style="font-family: var(--font-mono); font-size: 11.5px;">
+            Patron: Dr. Mohammed Riyaz Ahmed • Dean: Dr. Tabassum Ara
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Target URL Config Modal -->
+  <div class="modal-backdrop" id="configModal">
+    <div class="modal-surface">
+      <div class="modal-header-row">
+        <h3 style="font-size: 17px; color: var(--text-primary);">Configure Platform Target URL</h3>
+        <button class="modal-close-icon" id="closeConfigBtn">
+          <svg class="icon-svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 16px;">
+        Set the destination URL for all "Launch Platform" buttons across this showcase website:
+      </p>
+      <input type="text" id="targetUrlInput" class="cockpit-input" style="width: 100%; padding: 10px 14px; background: rgba(3,7,18,0.9); border: 1px solid var(--border-medium); border-radius: 8px; margin-bottom: 16px;">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <button class="btn btn-secondary btn-sm" id="resetUrlBtn">Reset to Live Vercel</button>
+        <button class="btn btn-primary btn-sm" id="saveConfigBtn">Save & Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Palette Modal (Ctrl + K) -->
+  <div class="modal-backdrop command-backdrop" id="commandModal">
+    <div class="command-dialog">
+      <div class="command-input-row">
+        <svg class="icon-svg icon-sm text-cyan" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="commandInput" class="command-search-input" placeholder="Type a section or command (e.g. Cockpit, Agents, ConsJudge, Flask)..." autocomplete="off">
+        <kbd class="kbd-pill">ESC</kbd>
+      </div>
+      <div class="command-list" id="commandList">
+        <div class="command-group-title">NAVIGATION JUMPS</div>
+        <div class="command-item active" data-action="goto" data-target="#cockpit">
+          <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <div class="command-item-content">
+            <span class="cmd-title">Interactive Simulator Cockpit</span>
+            <span class="cmd-desc">Live telemetry stream, AST syntax tree, and 6-axis radar</span>
+          </div>
+          <kbd class="cmd-shortcut">Enter</kbd>
+        </div>
+        <div class="command-item" data-action="goto" data-target="#agents">
+          <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <div class="command-item-content">
+            <span class="cmd-title">6-Agent Multi-Agent Core</span>
+            <span class="cmd-desc">LangGraph autonomous cognitive graph & CWE repair</span>
+          </div>
+        </div>
+        <div class="command-item" data-action="goto" data-target="#architecture">
+          <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          <div class="command-item-content">
+            <span class="cmd-title">Distributed System Architecture</span>
+            <span class="cmd-desc">End-to-end blueprint & sequence tiers</span>
+          </div>
+        </div>
+        <div class="command-item" data-action="goto" data-target="#consjudge">
+          <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <div class="command-item-content">
+            <span class="cmd-title">ConsJudge™ Dual Consensus</span>
+            <span class="cmd-desc">Statistical variance arbitrator & confidence badge</span>
+          </div>
+        </div>
+        <div class="command-item" data-action="goto" data-target="#batch">
+          <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          <div class="command-item-content">
+            <span class="cmd-title">5-Repo Sliding Window Pipeline</span>
+            <span class="cmd-desc">Sequential cohort batch engine with 65MB memory</span>
+          </div>
+        </div>
+        <div class="command-item" data-action="goto" data-target="#credentials">
+          <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <div class="command-item-content">
+            <span class="cmd-title">Institutional Certificate of Defense</span>
+            <span class="cmd-desc">Tamper-evident 300 DPI A4 landscape credentials</span>
+          </div>
+        </div>
+
+        <div class="command-group-title">LIVE PRESETS & SIMULATIONS</div>
+        <div class="command-item" data-action="preset" data-target="flask">
+          <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <div class="command-item-content">
+            <span class="cmd-title">Run Simulation: pallets/flask</span>
+            <span class="cmd-desc">Score: 93/100 &bull; Grand Champion Tier</span>
+          </div>
+        </div>
+        <div class="command-item" data-action="preset" data-target="express">
+          <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <div class="command-item-content">
+            <span class="cmd-title">Run Simulation: expressjs/express</span>
+            <span class="cmd-desc">Score: 91/100 &bull; Architecture Vanguard</span>
+          </div>
+        </div>
+        <div class="command-item" data-action="preset" data-target="hackathon">
+          <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <div class="command-item-content">
+            <span class="cmd-title">Run Simulation: student-ai-mvp</span>
+            <span class="cmd-desc">Score: 84/100 &bull; CWE-798 patch repair</span>
+          </div>
+        </div>
+
+        <div class="command-group-title">DIRECT APPLICATION ENDPOINTS</div>
+        <div class="command-item" data-action="link" data-target="/">
+          <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          <div class="command-item-content">
+            <span class="cmd-title">Launch Live Web Application</span>
+            <span class="cmd-desc">Primary repository analyzer on Vercel</span>
+          </div>
+        </div>
+        <div class="command-item" data-action="link" data-target="/judges">
+          <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <div class="command-item-content">
+            <span class="cmd-title">Trophy Hall & Certificate Registry</span>
+            <span class="cmd-desc">337+ Audited repositories & verifiable PDF seals</span>
+          </div>
+        </div>
+        <div class="command-item" data-action="link" data-target="/leaderboard">
+          <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+          <div class="command-item-content">
+            <span class="cmd-title">Global Leaderboard & Cohort Standings</span>
+            <span class="cmd-desc">Compare repositories by ConsJudge statistical rank</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Agent Node Spec Inspector Modal -->
+  <div class="modal-backdrop" id="agentModal">
+    <div class="modal-surface agent-modal-surface">
+      <div class="modal-header-row">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div class="agent-icon-badge" id="modalAgentIcon">
+            <svg class="icon-svg icon-sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <div>
+            <h3 id="modalAgentTitle" style="font-size: 17px; color: var(--text-primary);">AutoReview Security Node</h3>
+            <span class="brand-version" id="modalAgentNodeId">agent_autoreview_security</span>
+          </div>
+        </div>
+        <button class="modal-close-icon" id="closeAgentModalBtn">
+          <svg class="icon-svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="agent-spec-body" id="modalAgentContent">
+        <!-- Content injected by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Back To Top Button -->
+  <button class="back-to-top-btn" id="backToTopBtn" title="Scroll to top">
+    <svg class="icon-svg" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="app.js"></script>
+</body>
+</html>

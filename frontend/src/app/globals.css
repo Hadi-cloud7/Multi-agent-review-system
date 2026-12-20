@@ -1,0 +1,692 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* ==============================================================================
+   CodeBeast AI - Enterprise Software Intelligence Platform
+   Strict Executive Palette:
+     - Midnight Blue: #06122C (Deep authoritative luxury navy, solid buttons, dark accents)
+     - Baby Blue:     #89CFF0 (Luminous sky-cyan pastel, active pills, specular glows, highlights)
+     - Crisp White:   #FFFFFF (Pristine frosted glass panels, translucent cards, canvas)
+   ============================================================================== */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-plex-sans), "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-heading: var(--font-plex-sans), "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-condensed: var(--font-plex-sans), "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  
+  --color-midnight: #040914;
+  --color-midnight-surface: #08132B;
+  --color-baby: #89CFF0;
+  --color-baby-tint: #BAE6FD;
+  --color-baby-sheen: #E0F2FE;
+  
+  --color-navy: #040914;
+  --color-royal: #08132B;
+  --color-azure: #89CFF0;
+  --color-cobalt: #08132B;
+  --color-ice: #89CFF0;
+  --color-medium: #BAE6FD;
+  --color-pale: #8EA6C8;
+  --color-light: #BAE6FD;
+  --color-surface: rgba(8, 19, 43, 0.85);
+  
+  --color-sidebar: #040914;
+  --color-sidebar-foreground: #FFFFFF;
+  --color-sidebar-primary: #89CFF0;
+  --color-sidebar-primary-foreground: #040914;
+  --color-sidebar-accent: #08132B;
+  --color-sidebar-accent-foreground: #FFFFFF;
+  --color-sidebar-border: rgba(137, 207, 240, 0.22);
+  
+  --color-card: rgba(8, 19, 43, 0.85);
+  --color-card-foreground: #FFFFFF;
+  --color-popover: rgba(8, 19, 43, 0.95);
+  --color-popover-foreground: #FFFFFF;
+  --color-primary: #89CFF0;
+  --color-primary-foreground: #040914;
+  --color-secondary: #08132B;
+  --color-secondary-foreground: #89CFF0;
+  --color-muted: #08132B;
+  --color-muted-foreground: #8EA6C8;
+  --color-accent: #89CFF0;
+  --color-accent-foreground: #040914;
+  --color-border: rgba(137, 207, 240, 0.25);
+  --color-input: #08132B;
+  --color-ring: #89CFF0;
+  
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
+}
+
+:root {
+  --background: #040914;
+  --foreground: #FFFFFF;
+  --card: rgba(8, 19, 43, 0.85);
+  --card-foreground: #FFFFFF;
+  --popover: rgba(8, 19, 43, 0.95);
+  --popover-foreground: #FFFFFF;
+  --primary: #89CFF0;
+  --primary-foreground: #040914;
+  --secondary: #08132B;
+  --secondary-foreground: #89CFF0;
+  --muted: #08132B;
+  --muted-foreground: #8EA6C8;
+  --accent: #89CFF0;
+  --accent-foreground: #040914;
+  --destructive: #F87171;
+  --destructive-foreground: #FFFFFF;
+  --border: rgba(137, 207, 240, 0.25);
+  --input: #08132B;
+  --ring: #89CFF0;
+  --radius: 0.875rem;
+}
+
+@layer base {
+  *, ::before, ::after {
+    border-color: rgba(56, 125, 230, 0.22);
+  }
+
+  /* Circular chart indicators */
+  .circular-score-indicator,
+  .score-radial,
+  .circular-chart,
+  svg circle,
+  svg ellipse {
+    border-radius: 9999px !important;
+  }
+
+  html {
+    font-family: var(--font-plex-sans), "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    color-scheme: dark;
+    color: #FFFFFF;
+    background-color: #040914;
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #040914;
+    color: #FFFFFF;
+    font-family: var(--font-plex-sans), "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background-image: 
+      radial-gradient(circle at 75% 20%, rgba(137, 207, 240, 0.14) 0%, transparent 45%),
+      radial-gradient(circle at 15% 70%, rgba(186, 230, 253, 0.08) 0%, transparent 50%),
+      linear-gradient(rgba(137, 207, 240, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(137, 207, 240, 0.035) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    background-attachment: fixed;
+  }
+
+  /* ==============================================================================
+     UNIFIED CLEAN TYPOGRAPHY SYSTEM ACROSS ALL PAGES
+     All headings, bold words, and buttons strictly share the same IBM Plex Sans font
+     ============================================================================== */
+  h1,
+  .font-heading,
+  .heading-condensed {
+    font-family: var(--font-plex-sans), "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    text-transform: uppercase !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em !important;
+    color: #FFFFFF;
+    -webkit-text-stroke: 0px transparent !important;
+  }
+
+  h2, h3, h4, h5, h6 {
+    font-family: var(--font-plex-sans), "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em;
+    color: #FFFFFF;
+    -webkit-text-stroke: 0px transparent !important;
+  }
+
+  /* Clear any text stroke across all headings */
+  h1, h2, h3, h4, h5, h6,
+  .text-3xl, .text-4xl, .text-5xl, .text-6xl {
+    -webkit-text-stroke: 0px transparent !important;
+  }
+
+  h1:not([class*="text-"]) {
+    font-size: clamp(2.5rem, 5.5vw, 4.25rem);
+    letter-spacing: -0.01em !important;
+    line-height: 1.05 !important;
+  }
+
+  /* Bold words and sentences: unified clean font without heavy stroke */
+  b,
+  strong,
+  .font-bold,
+  .font-black,
+  .font-extrabold,
+  .font-semibold {
+    font-family: var(--font-plex-sans), "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-weight: 700 !important;
+    -webkit-text-stroke: 0px transparent !important;
+  }
+
+  /* Inline bold text clean sizing */
+  p b, p strong, p .font-bold {
+    font-family: var(--font-plex-sans), "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-weight: 700 !important;
+    -webkit-text-stroke: 0px transparent !important;
+  }
+  
+  /* Precision Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #040914;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(137, 207, 240, 0.35);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #89CFF0;
+  }
+}
+
+/* ==============================================================================
+   MIDNIGHT BLUE & LIGHT BABY BLUE LIQUID GLASS DESIGN SYSTEM
+   ============================================================================== */
+
+/* 1. Liquid Glass Card / Box - Deep Obsidian Midnight Glass with Baby Blue Rim */
+.liquid-glass-card {
+  background: rgba(8, 19, 43, 0.85) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border: 1px solid rgba(137, 207, 240, 0.25) !important;
+  box-shadow: 
+    0 12px 32px rgba(2, 6, 18, 0.6),
+    0 4px 16px rgba(137, 207, 240, 0.08),
+    inset 0 1px 1px rgba(137, 207, 240, 0.18) !important;
+  border-radius: 0.875rem !important;
+  color: #FFFFFF !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* 2. Interactive Liquid Glass Card with Hover Lift & Baby Blue Glow */
+.liquid-glass-interactive {
+  background: rgba(8, 19, 43, 0.85);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(137, 207, 240, 0.25);
+  box-shadow: 
+    0 12px 32px rgba(2, 6, 18, 0.6),
+    0 4px 16px rgba(137, 207, 240, 0.08),
+    inset 0 1px 1px rgba(137, 207, 240, 0.18);
+  border-radius: 0.875rem;
+  color: #FFFFFF;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.liquid-glass-interactive:hover {
+  background: rgba(12, 28, 62, 0.95);
+  border-color: rgba(137, 207, 240, 0.55);
+  box-shadow: 
+    0 16px 40px rgba(2, 6, 18, 0.75),
+    0 0 20px rgba(137, 207, 240, 0.25),
+    inset 0 1px 2px rgba(186, 230, 253, 0.3);
+  transform: translateY(-2px);
+}
+
+/* 3. Liquid Glass Input */
+.liquid-glass-input {
+  background: rgba(11, 26, 58, 0.85) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(137, 207, 240, 0.35) !important;
+  border-radius: 0.75rem !important;
+  box-shadow: 
+    inset 0 2px 4px rgba(2, 6, 18, 0.4),
+    0 4px 14px rgba(137, 207, 240, 0.06) !important;
+  color: #FFFFFF !important;
+  transition: all 0.2s ease !important;
+}
+
+.liquid-glass-input:focus-within {
+  background: rgba(14, 34, 76, 0.95) !important;
+  border-color: #89CFF0 !important;
+  box-shadow: 
+    0 0 0 3px rgba(137, 207, 240, 0.25),
+    inset 0 2px 4px rgba(2, 6, 18, 0.5) !important;
+}
+
+/* 4. Baby Blue Primary Button (Unified Clean IBM Plex Sans Font) */
+.liquid-btn-primary {
+  background: linear-gradient(135deg, #BAE6FD 0%, #89CFF0 50%, #70C0E8 100%) !important;
+  color: #040914 !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 
+    0 8px 24px rgba(137, 207, 240, 0.35),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.85) !important;
+  border-radius: 0.625rem !important;
+  font-weight: 700 !important;
+  font-family: var(--font-plex-sans), "IBM Plex Sans", sans-serif !important;
+  letter-spacing: 0.01em !important;
+  text-transform: uppercase !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.liquid-btn-primary:hover {
+  background: linear-gradient(135deg, #E0F2FE 0%, #BAE6FD 50%, #89CFF0 100%) !important;
+  color: #040914 !important;
+  border-color: #FFFFFF !important;
+  box-shadow: 
+    0 12px 30px rgba(137, 207, 240, 0.55),
+    0 0 20px rgba(186, 230, 253, 0.6),
+    inset 0 2px 3px rgba(255, 255, 255, 0.95) !important;
+  transform: translateY(-1.5px) scale(1.01) !important;
+}
+
+/* 5. Baby Blue Pill Button (Unified Clean IBM Plex Sans Font) */
+.liquid-btn-baby {
+  background: linear-gradient(135deg, #BAE6FD 0%, #89CFF0 50%, #70C0E8 100%) !important;
+  color: #040914 !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 
+    0 8px 20px rgba(137, 207, 240, 0.35),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.85) !important;
+  border-radius: 0.625rem !important;
+  font-weight: 700 !important;
+  font-family: var(--font-plex-sans), "IBM Plex Sans", sans-serif !important;
+  letter-spacing: 0.01em !important;
+  text-transform: uppercase !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.liquid-btn-baby:hover {
+  background: linear-gradient(135deg, #E0F2FE 0%, #BAE6FD 100%) !important;
+  color: #040914 !important;
+  box-shadow: 
+    0 12px 28px rgba(137, 207, 240, 0.55),
+    inset 0 2px 3px #FFFFFF !important;
+  transform: translateY(-1.5px) scale(1.01) !important;
+}
+
+/* 6. Secondary Liquid Glass Button */
+.liquid-btn-secondary {
+  background: rgba(8, 19, 43, 0.85) !important;
+  backdrop-filter: blur(16px) !important;
+  color: #89CFF0 !important;
+  border: 1px solid rgba(137, 207, 240, 0.35) !important;
+  box-shadow: 
+    0 4px 16px rgba(2, 6, 18, 0.4),
+    inset 0 1px 1.5px rgba(137, 207, 240, 0.15) !important;
+  border-radius: 0.625rem !important;
+  font-weight: 700 !important;
+  font-family: var(--font-plex-sans), "IBM Plex Sans", sans-serif !important;
+  transition: all 0.2s ease !important;
+}
+
+.liquid-btn-secondary:hover {
+  background: rgba(12, 28, 62, 0.95) !important;
+  color: #FFFFFF !important;
+  border-color: #89CFF0 !important;
+  box-shadow: 
+    0 6px 20px rgba(2, 6, 18, 0.6),
+    inset 0 1px 2px rgba(137, 207, 240, 0.3) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* 7. Liquid Glass Badge / Pill */
+.liquid-badge {
+  background: rgba(8, 19, 43, 0.85) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(137, 207, 240, 0.35) !important;
+  box-shadow: 
+    0 2px 8px rgba(2, 6, 18, 0.4),
+    inset 0 1px 1px rgba(137, 207, 240, 0.2) !important;
+  border-radius: 9999px !important;
+  color: #89CFF0 !important;
+  font-weight: 700 !important;
+  font-family: var(--font-plex-sans), "IBM Plex Sans", sans-serif !important;
+}
+
+/* ==============================================================================
+   GOLD, SILVER & BRONZE OLYMPIC PODIUM CARDS & BADGES
+   ============================================================================== */
+
+/* 1. Gold Grand Champion Podium Card */
+.podium-card-gold {
+  background: radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.22) 0%, rgba(180, 83, 9, 0.08) 45%, rgba(8, 19, 43, 0.92) 80%) !important;
+  backdrop-filter: blur(24px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(200%) !important;
+  border: 2px solid rgba(245, 158, 11, 0.7) !important;
+  box-shadow: 
+    0 20px 50px rgba(2, 6, 18, 0.95),
+    0 0 35px rgba(245, 158, 11, 0.28),
+    inset 0 1px 2px rgba(254, 240, 138, 0.5) !important;
+  border-radius: 1.5rem !important;
+  color: #FFFFFF !important;
+  position: relative !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.podium-card-gold:hover {
+  border-color: rgba(251, 191, 36, 1) !important;
+  box-shadow: 
+    0 24px 60px rgba(2, 6, 18, 0.98),
+    0 0 50px rgba(245, 158, 11, 0.45),
+    inset 0 1px 3px rgba(254, 240, 138, 0.75) !important;
+  transform: translateY(-4px) !important;
+}
+
+/* 2. Silver Runner Up Podium Card */
+.podium-card-silver {
+  background: radial-gradient(circle at 50% 0%, rgba(226, 232, 240, 0.18) 0%, rgba(148, 163, 184, 0.06) 45%, rgba(8, 19, 43, 0.92) 80%) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border: 1.5px solid rgba(203, 213, 225, 0.6) !important;
+  box-shadow: 
+    0 16px 40px rgba(2, 6, 18, 0.85),
+    0 0 30px rgba(203, 213, 225, 0.2),
+    inset 0 1px 2px rgba(255, 255, 255, 0.45) !important;
+  border-radius: 1.5rem !important;
+  color: #FFFFFF !important;
+  position: relative !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.podium-card-silver:hover {
+  border-color: rgba(248, 250, 252, 0.9) !important;
+  box-shadow: 
+    0 20px 48px rgba(2, 6, 18, 0.92),
+    0 0 40px rgba(226, 232, 240, 0.35),
+    inset 0 1px 3px rgba(255, 255, 255, 0.65) !important;
+  transform: translateY(-3px) !important;
+}
+
+/* 3. Bronze 2nd Runner Up Podium Card */
+.podium-card-bronze {
+  background: radial-gradient(circle at 50% 0%, rgba(217, 119, 6, 0.2) 0%, rgba(180, 83, 9, 0.08) 45%, rgba(8, 19, 43, 0.92) 80%) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border: 1.5px solid rgba(217, 119, 6, 0.6) !important;
+  box-shadow: 
+    0 16px 40px rgba(2, 6, 18, 0.85),
+    0 0 30px rgba(180, 83, 9, 0.22),
+    inset 0 1px 2px rgba(253, 186, 116, 0.4) !important;
+  border-radius: 1.5rem !important;
+  color: #FFFFFF !important;
+  position: relative !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.podium-card-bronze:hover {
+  border-color: rgba(245, 158, 11, 0.85) !important;
+  box-shadow: 
+    0 20px 48px rgba(2, 6, 18, 0.92),
+    0 0 40px rgba(217, 119, 6, 0.35),
+    inset 0 1px 3px rgba(253, 186, 116, 0.6) !important;
+  transform: translateY(-3px) !important;
+}
+
+/* Podium Metallic Pills */
+.podium-pill-gold {
+  background: linear-gradient(135deg, #FDE047 0%, #F59E0B 50%, #D97706 100%) !important;
+  color: #0F172A !important;
+  border: 1px solid rgba(254, 240, 138, 0.9) !important;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.45), inset 0 1px 1.5px #FFFFFF !important;
+}
+
+.podium-pill-silver {
+  background: linear-gradient(135deg, #F8FAFC 0%, #CBD5E1 50%, #94A3B8 100%) !important;
+  color: #0F172A !important;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 0 4px 14px rgba(148, 163, 184, 0.35), inset 0 1px 1.5px #FFFFFF !important;
+}
+
+.podium-pill-bronze {
+  background: linear-gradient(135deg, #FDBA74 0%, #D97706 50%, #9A3412 100%) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(253, 186, 116, 0.8) !important;
+  box-shadow: 0 4px 14px rgba(180, 83, 9, 0.45), inset 0 1px 1.5px rgba(255, 255, 255, 0.6) !important;
+}
+
+/* Podium Circular Rank Badges (Table & Cards) */
+.podium-rank-gold {
+  background: linear-gradient(135deg, #FDE047 0%, #F59E0B 50%, #D97706 100%) !important;
+  color: #0F172A !important;
+  font-weight: 800 !important;
+  border: 1px solid rgba(254, 240, 138, 0.9) !important;
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.5) !important;
+}
+
+.podium-rank-silver {
+  background: linear-gradient(135deg, #F8FAFC 0%, #CBD5E1 50%, #94A3B8 100%) !important;
+  color: #0F172A !important;
+  font-weight: 800 !important;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 0 0 12px rgba(148, 163, 184, 0.4) !important;
+}
+
+.podium-rank-bronze {
+  background: linear-gradient(135deg, #FDBA74 0%, #D97706 50%, #9A3412 100%) !important;
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  border: 1px solid rgba(253, 186, 116, 0.8) !important;
+  box-shadow: 0 0 12px rgba(180, 83, 9, 0.45) !important;
+}
+
+/* Enterprise Card mapping to Liquid Glass */
+.enterprise-card,
+.enterprise-card-interactive {
+  background: rgba(8, 19, 43, 0.85) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border: 1px solid rgba(137, 207, 240, 0.25) !important;
+  border-radius: 0.875rem !important;
+  box-shadow: 
+    0 12px 32px rgba(2, 6, 18, 0.6),
+    0 4px 16px rgba(137, 207, 240, 0.08),
+    inset 0 1px 1px rgba(137, 207, 240, 0.18) !important;
+  color: #FFFFFF !important;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.enterprise-card-interactive:hover {
+  background: rgba(12, 28, 62, 0.95) !important;
+  border-color: rgba(137, 207, 240, 0.55) !important;
+  box-shadow: 
+    0 16px 40px rgba(2, 6, 18, 0.75),
+    0 0 20px rgba(137, 207, 240, 0.25),
+    inset 0 1px 2px rgba(186, 230, 253, 0.3) !important;
+  transform: translateY(-2px) !important;
+}
+
+.enterprise-panel {
+  background: rgba(8, 19, 43, 0.85) !important;
+  backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(137, 207, 240, 0.25) !important;
+  border-radius: 0.875rem !important;
+  color: #FFFFFF !important;
+}
+
+/* ==============================================================================
+   GLOBAL EXECUTIVE MIDNIGHT THEME ENFORCEMENT ACROSS ALL PAGES
+   Maps legacy light classes into high-performance translucent dark glass
+   ============================================================================== */
+.dark .bg-white\/50,
+.dark .bg-white\/60,
+.dark .bg-white\/70,
+.dark .bg-white\/75,
+.dark .bg-white\/80,
+.dark .bg-white\/85,
+.dark .bg-white\/90,
+.dark .bg-white\/95,
+.dark .bg-white,
+.dark .bg-slate-50,
+.dark .bg-gray-50,
+.dark .bg-zinc-50 {
+  background-color: rgba(8, 19, 43, 0.85) !important;
+  color: #FFFFFF !important;
+  border-color: rgba(137, 207, 240, 0.25) !important;
+}
+
+.dark .text-\[\#06122C\],
+.dark .text-\[\#03195B\],
+.dark .text-\[\#04122C\],
+.dark .text-\[\#0B192C\],
+.dark .text-slate-900,
+.dark .text-gray-900,
+.dark .text-zinc-900,
+.dark .text-neutral-900 {
+  color: #FFFFFF !important;
+}
+
+.dark .text-\[\#4A6B94\],
+.dark .text-\[\#1E3A8A\],
+.dark .text-slate-600,
+.dark .text-gray-600,
+.dark .text-zinc-500 {
+  color: #8EA6C8 !important;
+}
+
+.dark .text-\[\#1951FC\],
+.dark .text-\[\#3781FC\],
+.dark .text-\[\#0062FF\],
+.dark .text-\[\#58A6FF\],
+.dark .text-blue-600,
+.dark .text-blue-500 {
+  color: #89CFF0 !important;
+}
+
+.dark .bg-\[\#1951FC\],
+.dark .bg-\[\#3781FC\],
+.dark .bg-\[\#0062FF\],
+.dark .bg-\[\#58A6FF\],
+.dark .bg-blue-600,
+.dark .bg-blue-500 {
+  background-color: #89CFF0 !important;
+  color: #040914 !important;
+}
+
+.dark .border-\[\#1951FC\],
+.dark .border-\[\#3781FC\],
+.dark .border-\[\#58A6FF\],
+.dark .border-\[\#387DE6\],
+.dark .border-blue-600,
+.dark .border-blue-500 {
+  border-color: rgba(137, 207, 240, 0.35) !important;
+}
+
+.dark .border-white\/60,
+.dark .border-white\/70,
+.dark .border-white\/80,
+.dark .border-white\/90,
+.dark .border-white,
+.dark .border-slate-200,
+.dark .border-gray-200 {
+  border-color: rgba(137, 207, 240, 0.25) !important;
+}
+
+.dark .divide-white\/60 > :not([hidden]) ~ :not([hidden]),
+.dark .divide-white\/80 > :not([hidden]) ~ :not([hidden]),
+.dark .divide-white > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(137, 207, 240, 0.2) !important;
+}
+
+/* Enforce strict IBM Plex Sans on any residual font classes */
+.font-anton,
+.font-barlow-condensed,
+.font-bebas-neue,
+.font-heading,
+.heading-condensed {
+  font-family: var(--font-plex-sans), "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+
+/* Modal Scrim */
+.modal-scrim {
+  background: rgba(4, 9, 20, 0.75);
+  backdrop-filter: blur(10px);
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==============================================================================
+   CodeBeast AI - Official Print & PDF Generation Styling
+   ============================================================================== */
+@media print {
+  @page {
+    margin: 12mm 10mm;
+    size: A4 portrait;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #06122C !important;
+    font-size: 11pt !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  aside, 
+  nav, 
+  header, 
+  button, 
+  .no-print, 
+  [role="navigation"], 
+  .fixed:not(#printable-audit-report) {
+    display: none !important;
+  }
+
+  #printable-audit-report {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .liquid-glass-card, 
+  .enterprise-card, 
+  .enterprise-panel {
+    background: #ffffff !important;
+    border: 1px solid #89CFF0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    page-break-inside: avoid !important;
+  }
+
+  table {
+    page-break-inside: auto !important;
+  }
+
+  tr {
+    page-break-inside: avoid !important;
+    page-break-after: auto !important;
+  }
+
+  pre, code {
+    white-space: pre-wrap !important;
+    word-break: break-all !important;
+    font-size: 8.5pt !important;
+  }
+}
